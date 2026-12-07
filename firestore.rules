@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Public candidate profile - readable by anyone, modifiable by authenticated developer
+    match /profiles/{profileId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Contact messages - any visitor can submit a contact message
+    match /messages/{messageId} {
+      allow create: if request.resource.data.name is string &&
+                       request.resource.data.name.size() > 0 &&
+                       request.resource.data.name.size() <= 100 &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.size() > 0 &&
+                       request.resource.data.email.size() <= 150 &&
+                       request.resource.data.message is string &&
+                       request.resource.data.message.size() > 0 &&
+                       request.resource.data.message.size() <= 2000;
+      allow read, update, delete: if isSignedIn();
+    }
+
+    // Job application tracking - authenticated developer only
+    match /job_applications/{applicationId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0a1a"/>
+      <stop offset="50%" stop-color="#140f26"/>
+      <stop offset="100%" stop-color="#080611"/>
+    </linearGradient>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2e1065" stroke-width="0.75" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg4)"/>
+  <rect width="1200" height="675" fill="url(#grid4)"/>
+
+  <!-- Glows -->
+  <circle cx="280" cy="220" r="200" fill="#a855f7" opacity="0.08" filter="blur(70px)"/>
+  <circle cx="920" cy="400" r="200" fill="#ef4444" opacity="0.08" filter="blur(70px)"/>
+
+  <!-- Top Badge -->
+  <g transform="translate(80, 70)">
+    <rect width="320" height="34" rx="8" fill="#1e1035" stroke="#3b0764" stroke-width="1"/>
+    <circle cx="20" cy="17" r="4" fill="#c084fc"/>
+    <text x="34" y="22" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#c084fc" letter-spacing="1">DISTRIBUTED CLUSTER ORCHESTRATION</text>
+  </g>
+
+  <text x="80" y="150" font-family="-apple-system, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Hangfire Server Clusters &amp; Redis RedLock</text>
+  <text x="80" y="185" font-family="-apple-system, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">Fault-Tolerant Background Job Queues, Distributed Mutex &amp; Zero Duplicate Execution</text>
+
+  <!-- Central Card -->
+  <g transform="translate(80, 230)">
+    <rect width="1040" height="375" rx="16" fill="#130d24" stroke="#3b0764" stroke-width="1.5"/>
+
+    <rect width="1040" height="44" rx="16" fill="#1c1236"/>
+    <circle cx="25" cy="22" r="5" fill="#ef4444"/>
+    <circle cx="42" cy="22" r="5" fill="#f59e0b"/>
+    <circle cx="59" cy="22" r="5" fill="#10b981"/>
+    <text x="85" y="27" font-family="'JetBrains Mono', monospace" font-size="12" fill="#d8b4fe">hangfire-redis-cluster.worker.cs</text>
+
+    <!-- Cluster Nodes Diagram -->
+    <g transform="translate(40, 70)">
+      <!-- Server Node 1 -->
+      <rect width="280" height="110" rx="10" fill="#1e153b" stroke="#4c1d95"/>
+      <circle cx="24" cy="30" r="5" fill="#10b981"/>
+      <text x="38" y="34" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Worker Replica #1 (Active)</text>
+      <text x="24" y="60" font-family="'JetBrains Mono', monospace" font-size="11" fill="#c084fc">HangfireServer.WorkerPool</text>
+      <text x="24" y="85" font-family="-apple-system, sans-serif" font-size="11" fill="#10b981">Acquired Lock: lock:nav:settle</text>
+
+      <!-- Server Node 2 -->
+      <g transform="translate(340, 0)">
+        <rect width="280" height="110" rx="10" fill="#1e153b" stroke="#3730a3"/>
+        <circle cx="24" cy="30" r="5" fill="#64748b"/>
+        <text x="38" y="34" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Worker Replica #2 (Standby)</text>
+        <text x="24" y="60" font-family="'JetBrains Mono', monospace" font-size="11" fill="#a5b4fc">HangfireServer.WorkerPool</text>
+        <text x="24" y="85" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Bypassed: Lock currently held</text>
+      </g>
+
+      <!-- Server Node 3 -->
+      <g transform="translate(680, 0)">
+        <rect width="280" height="110" rx="10" fill="#1e153b" stroke="#3730a3"/>
+        <circle cx="24" cy="30" r="5" fill="#64748b"/>
+        <text x="38" y="34" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Worker Replica #3 (Standby)</text>
+        <text x="24" y="60" font-family="'JetBrains Mono', monospace" font-size="11" fill="#a5b4fc">HangfireServer.WorkerPool</text>
+        <text x="24" y="85" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Bypassed: Lock currently held</text>
+      </g>
+    </g>
+
+    <!-- Redis Distributed Mutex Core -->
+    <g transform="translate(40, 205)">
+      <rect width="960" height="130" rx="12" fill="#0b0816" stroke="#4c1d95"/>
+      <text x="30" y="36" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#c084fc">Redis RedLock Orchestration Pipeline</text>
+
+      <g transform="translate(30, 55)">
+        <rect width="280" height="50" rx="6" fill="#1b1130" stroke="#3b0764"/>
+        <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Distributed Mutex Storage</text>
+        <text x="14" y="40" font-family="'JetBrains Mono', monospace" font-size="11" fill="#ef4444">StackExchange.Redis Cluster</text>
+      </g>
+
+      <g transform="translate(340, 55)">
+        <rect width="280" height="50" rx="6" fill="#1b1130" stroke="#3b0764"/>
+        <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Dead-Letter Queue (DLQ)</text>
+        <text x="14" y="40" font-family="'JetBrains Mono', monospace" font-size="11" fill="#f59e0b">Exponential Retries with Jitter</text>
+      </g>
+
+      <g transform="translate(650, 55)">
+        <rect width="280" height="50" rx="6" fill="#1b1130" stroke="#3b0764"/>
+        <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Health Telemetry SLA</text>
+        <text x="14" y="40" font-family="'JetBrains Mono', monospace" font-size="11" fill="#10b981">99.99% Execution Delivery</text>
+      </g>
+    </g>
+  </g>
+</svg>

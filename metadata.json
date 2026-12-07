@@ -1,0 +1,8 @@
+{
+  "name": "myPortfolio",
+  "description": "My Portfolio Website featuring a responsive design, project gallery, and an integrated contact form.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

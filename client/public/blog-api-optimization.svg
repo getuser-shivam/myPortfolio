@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="emeraldGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.75" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- Glowing background orbs -->
+  <circle cx="250" cy="180" r="180" fill="#06b6d4" opacity="0.08" filter="blur(60px)"/>
+  <circle cx="950" cy="450" r="220" fill="#3b82f6" opacity="0.08" filter="blur(80px)"/>
+
+  <!-- Top System Badge -->
+  <g transform="translate(80, 70)">
+    <rect width="260" height="34" rx="8" fill="#0e1726" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="20" cy="17" r="4" fill="#10b981"/>
+    <text x="34" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#06b6d4" letter-spacing="1">.NET 8 WEB API BENCHMARK</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="80" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-0.5">High-Throughput Order Ingestion Engine</text>
+  <text x="80" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">Zero-Allocation ArrayPool&lt;T&gt; &amp; ReadOnlySpan&lt;byte&gt; in Capital Markets</text>
+
+  <!-- Central Architecture Diagram Card -->
+  <g transform="translate(80, 230)">
+    <rect width="1040" height="375" rx="16" fill="#0c111d" stroke="#1e293b" stroke-width="1.5"/>
+
+    <!-- Header bar -->
+    <rect width="1040" height="44" rx="16" fill="#111827"/>
+    <circle cx="25" cy="22" r="5" fill="#ef4444"/>
+    <circle cx="42" cy="22" r="5" fill="#f59e0b"/>
+    <circle cx="59" cy="22" r="5" fill="#10b981"/>
+    <text x="85" y="27" font-family="'JetBrains Mono', monospace, sans-serif" font-size="12" fill="#64748b">aspnetcore8-order-stream.benchmark.cs</text>
+
+    <!-- Execution Metrics Grid -->
+    <g transform="translate(40, 75)">
+      <!-- Metric 1: Latency -->
+      <rect width="215" height="110" rx="12" fill="#131b2e" stroke="#1e293b"/>
+      <text x="20" y="32" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8" text-transform="uppercase">p99 Order Latency</text>
+      <text x="20" y="70" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700" fill="#10b981">18 ms</text>
+      <text x="20" y="94" font-family="-apple-system, sans-serif" font-size="11" fill="#06b6d4">↓ 92.5% vs Baseline (640ms)</text>
+
+      <!-- Metric 2: GC Gen 0 Allocations -->
+      <g transform="translate(240, 0)">
+        <rect width="215" height="110" rx="12" fill="#131b2e" stroke="#1e293b"/>
+        <text x="20" y="32" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8" text-transform="uppercase">Gen 0 GC Pauses</text>
+        <text x="20" y="70" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700" fill="#06b6d4">85 /min</text>
+        <text x="20" y="94" font-family="-apple-system, sans-serif" font-size="11" fill="#10b981">↓ 94.0% Heap Allocations</text>
+      </g>
+
+      <!-- Metric 3: Throughput -->
+      <g transform="translate(480, 0)">
+        <rect width="215" height="110" rx="12" fill="#131b2e" stroke="#1e293b"/>
+        <text x="20" y="32" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8" text-transform="uppercase">Throughput</text>
+        <text x="20" y="70" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700" fill="#38bdf8">5,400 rps</text>
+        <text x="20" y="94" font-family="-apple-system, sans-serif" font-size="11" fill="#10b981">↑ 191.8% Concurrency</text>
+      </g>
+
+      <!-- Metric 4: DB Lock Contention -->
+      <g transform="translate(720, 0)">
+        <rect width="240" height="110" rx="12" fill="#131b2e" stroke="#1e293b"/>
+        <text x="20" y="32" font-family="-apple-system, sans-serif" font-size="12" fill="#94a3b8" text-transform="uppercase">Postgres Contention</text>
+        <text x="20" y="70" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="700" fill="#a78bfa">0 Locks</text>
+        <text x="20" y="94" font-family="-apple-system, sans-serif" font-size="11" fill="#38bdf8">FOR UPDATE SKIP LOCKED</text>
+      </g>
+    </g>
+
+    <!-- Pipeline Flow Visualizer -->
+    <g transform="translate(40, 215)">
+      <rect width="960" height="120" rx="12" fill="#0b1120" stroke="#1e293b"/>
+
+      <!-- Node 1: Incoming TCP / HTTP Stream -->
+      <g transform="translate(30, 25)">
+        <rect width="180" height="70" rx="8" fill="#161f33" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="16" y="30" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">INCOMING TICKET</text>
+        <text x="16" y="52" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#ffffff">POST /api/v1/orders</text>
+      </g>
+
+      <!-- Connector 1 -->
+      <path d="M 220 60 L 265 60" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="268,60 262,56 262,64" fill="#06b6d4"/>
+
+      <!-- Node 2: Zero Alloc ArrayPool -->
+      <g transform="translate(280, 25)">
+        <rect width="210" height="70" rx="8" fill="#161f33" stroke="#10b981" stroke-width="1.5"/>
+        <text x="16" y="30" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">MEMORY POOLING</text>
+        <text x="16" y="52" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#10b981">ArrayPool&lt;byte&gt;.Shared</text>
+      </g>
+
+      <!-- Connector 2 -->
+      <path d="M 500 60 L 545 60" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="548,60 542,56 542,64" fill="#10b981"/>
+
+      <!-- Node 3: Span<T> Parser -->
+      <g transform="translate(560, 25)">
+        <rect width="180" height="70" rx="8" fill="#161f33" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="16" y="30" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">STACK EXECUTION</text>
+        <text x="16" y="52" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#38bdf8">ReadOnlySpan&lt;T&gt;</text>
+      </g>
+
+      <!-- Connector 3 -->
+      <path d="M 750 60 L 795 60" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="798,60 792,56 792,64" fill="#38bdf8"/>
+
+      <!-- Node 4: Microsecond Ingestion -->
+      <g transform="translate(810, 25)">
+        <rect width="130" height="70" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="16" y="30" font-family="-apple-system, sans-serif" font-size="11" fill="#c4b5fd">ORDER STATUS</text>
+        <text x="16" y="52" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#ffffff">COMMITTED</text>
+      </g>
+    </g>
+  </g>
+</svg>
